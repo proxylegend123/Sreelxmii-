@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#650018">
+<title>A Little Gift for You</title>
+<style>
+:root{--wine:#650018;--red:#a40032;--rose:#e84b72;--cream:#fff1e6;--gold:#f6d38a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif}
+body{color:#fff8f2;background:radial-gradient(circle at 50% 20%,#a52b4c 0,#650018 48%,#26000d 100%);overflow-x:hidden}
+.page{min-height:100svh;display:none;position:relative;padding:28px 18px 90px;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.page.active{display:flex;animation:pageIn .8s ease both}
+.content{position:relative;z-index:2;width:min(760px,100%);margin:auto}
+h1{font-size:clamp(2.25rem,8vw,4.7rem);line-height:1.06;margin:0 0 18px;text-shadow:0 4px 24px #25000b}
+p{font-size:clamp(1.05rem,3.8vw,1.35rem);line-height:1.75}
+.sub{color:#ffe1e7}
+button{font:600 1rem Georgia,serif;border:1px solid #ffd5dd;background:linear-gradient(135deg,#ff7897,#bd1749);color:white;padding:13px 27px;border-radius:999px;cursor:pointer;box-shadow:0 7px 25px #21000b88;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.08)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.controls{position:fixed;z-index:20;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:10px;padding:0 12px}
+.controls button{font-size:.9rem;padding:10px 18px;background:#4c0018dd;backdrop-filter:blur(8px)}
+.decor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.petals span{position:absolute;top:-12vh;font-size:clamp(18px,4vw,32px);opacity:.8;animation:fall linear infinite}
+.petals span:nth-child(1){left:8%;animation-duration:12s;animation-delay:-2s}.petals span:nth-child(2){left:24%;animation-duration:15s;animation-delay:-8s}.petals span:nth-child(3){left:42%;animation-duration:11s;animation-delay:-4s}.petals span:nth-child(4){left:62%;animation-duration:14s;animation-delay:-10s}.petals span:nth-child(5){left:82%;animation-duration:13s;animation-delay:-6s}.petals span:nth-child(6){left:94%;animation-duration:17s;animation-delay:-3s}
+.glow{position:absolute;width:220px;height:220px;border-radius:50%;background:#ff789733;filter:blur(50px);animation:pulse 4s ease-in-out infinite}
+.glow.one{top:8%;left:-100px}.glow.two{right:-100px;bottom:10%;animation-delay:2s}
+.heart{font-size:clamp(2.8rem,9vw,5rem);display:inline-block;animation:heartbeat 1.5s infinite}
+.welcome h1{color:#fff2ed}
+.welcome .small{letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:#ffd5df}
+.paper{max-width:720px;margin:auto;padding:clamp(24px,5vw,48px);background:linear-gradient(135deg,#fff5e9,#f5dfcc);color:#562032;border-radius:8px;box-shadow:0 18px 65px #16000999;position:relative;text-align:left;border:1px solid #f3c8b9}
+.paper:before{content:"";position:absolute;inset:10px;border:1px solid #d9a7a1;pointer-events:none}
+.letter{white-space:pre-wrap;font-size:clamp(.98rem,3vw,1.15rem);line-height:1.9;position:relative;z-index:1}
+.proposal h1{color:#ffe3e9}
+.ring{font-size:clamp(3rem,10vw,5.5rem);display:block;animation:ring 5s linear infinite}
+.choices{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:25px 0 18px}
+.choice.selected{outline:3px solid var(--gold);outline-offset:4px;transform:scale(1.06)}
+.choice-note{min-height:1.5em;color:#ffe1e7;font-size:.95rem}
+.final h1{color:#ffe0e8}
+.final .message{font-size:clamp(1.2rem,4vw,1.55rem);line-height:1.9}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fall{to{transform:translate3d(80px,115vh,0) rotate(540deg)}}
+@keyframes pulse{0%,100%{transform:scale(.9);opacity:.5}50%{transform:scale(1.2);opacity:1}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+@keyframes ring{to{transform:rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="decor petals" aria-hidden="true"><span>🌹</span><span>🌸</span><span>🌹</span><span>🌺</span><span>🌹</span><span>🌸</span></div>
+<div class="glow one"></div><div class="glow two"></div>
+
+<section class="page active welcome" id="page1">
+ <div class="content">
+  <div class="small">A little surprise, made with love</div>
+  <div class="heart">❤️</div>
+  <h1>Welcome my princes</h1>
+  <p class="sub">This is a small gift for you</p>
+  <button onclick="goTo(2);startMusic()">Next</button>
+ </div>
+</section>
+
+<section class="page" id="page2">
+ <div class="content">
+  <div class="heart">💌</div>
+  <div class="paper"><div class="letter">Vaveee njan ann abhi. Ente kunjikk ariyuo enink ninna eathara ishtam anenn vavakk ariyam enn ariyam ennalum vavakk ariyunnathina kaaalu orupaad ishtam anu enikk ente kunjina. Nammo adiyakkum chodikkum angane eath indayalum nammale bendham eppolum ith polenne indavanam orikkalum poyikkuda. Enth chodi indakilum nerakkanam. Enk ente kunjina nallono miss avunn 🫠. Pinnileee........ Pinna ind 😹. Eda enk orukaryo mathre parayan illu eni aaru vannalum poyalum enk ente kunjina ee logathil ettom ishtam ath annum innum ennum angannne indavum ente vavakku ennod anganne ariyikkum vicharikkunn.
+Love youhhh baby 😚🫂
+Mmmwwuhhh 😚💋</div></div>
+  <p><button onclick="goTo(3)">Next ❤️</button></p>
+ </div>
+</section>
+
+<section class="page proposal" id="page3">
+ <div class="content">
+  <span class="ring">💍</span>
+  <h1>Vave enk ninna eathra ishto ann ariyuo ninakku enna ishtom ann ariyaaa.... Ennnalu. Eda enna pinna nammk angu kettiyalo 🫣</h1>
+  <p class="sub">Will you marry me vave</p>
+  <div class="choices">
+   <button class="choice" onclick="choose(this,'Yes')">Yes 💗</button>
+   <button class="choice" onclick="choose(this,'No')">No 🌷</button>
+  </div>
+  <div class="choice-note" id="choiceNote" aria-live="polite"></div>
+  <button onclick="goTo(4)">Next ❤️</button>
+ </div>
+</section>
+
+<section class="page final" id="page4">
+ <div class="content">
+  <div class="heart">❤️</div>
+  <h1>For you, always</h1>
+  <p class="message">Chakkarey ninte valuable time enikk thannathin nannii 🫂🥹😚<br><br>Vaaaa eni msg ayakkam<br><br>Nammale jeevitham orumich colour akkam</p>
+  <button onclick="openWhatsApp()">Vaaaa eni msg ayakkam 💌</button>
+ </div>
+</section>
+
+<div class="controls">
+ <button id="musicToggle" onclick="toggleMusic()">♫ Music: Off</button>
+ <button onclick="goTo(1)">↺ Start again</button>
+</div>
+<script>
+let current=1, audioCtx=null, master=null, musicOn=false, melodyTimer=null, noteIndex=0;
+const melody=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,392.00,261.63,329.63,392.00,523.25,440.00,392.00,349.23,329.63];
+function goTo(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('page'+n).classList.add('active');
+ current=n; window.scrollTo({top:0,behavior:'smooth'});
+}
+function playNote(){
+ if(!audioCtx||!master||!musicOn)return;
+ const now=audioCtx.currentTime, freq=melody[noteIndex%melody.length];
+ const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+ osc.type='sine'; osc.frequency.setValueAtTime(freq,now);
+ gain.gain.setValueAtTime(0.0001,now);
+ gain.gain.exponentialRampToValueAtTime(0.11,now+.08);
+ gain.gain.exponentialRampToValueAtTime(0.0001,now+1.05);
+ osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+1.08);
+ // soft fifth harmony
+ const harm=audioCtx.createOscillator(), hg=audioCtx.createGain();
+ harm.type='triangle';harm.frequency.setValueAtTime(freq*1.5,now);
+ hg.gain.setValueAtTime(.0001,now);hg.gain.exponentialRampToValueAtTime(.025,now+.1);hg.gain.exponentialRampToValueAtTime(.0001,now+1.0);
+ harm.connect(hg);hg.connect(master);harm.start(now);harm.stop(now+1.02);
+ noteIndex++;
+}
+async function startMusic(){
+ try{
+  if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.55;master.connect(audioCtx.destination);}
+  if(audioCtx.state==='suspended')await audioCtx.resume();
+  if(!musicOn){musicOn=true;playNote();melodyTimer=setInterval(playNote,850);}
+  document.getElementById('musicToggle').textContent='♫ Music: On';
+ }catch(e){document.getElementById('musicToggle').textContent='♫ Tap for music';}
+}
+function stopMusic(){musicOn=false;if(melodyTimer){clearInterval(melodyTimer);melodyTimer=null;}if(master)master.gain.setTargetAtTime(0,audioCtx.currentTime,.08);document.getElementById('musicToggle').textContent='♫ Music: Off';}
+async function toggleMusic(){
+ if(musicOn){stopMusic();return;}
+ if(master&&audioCtx){master.gain.setTargetAtTime(.55,audioCtx.currentTime,.08);musicOn=true;if(audioCtx.state==='suspended')await audioCtx.resume();playNote();melodyTimer=setInterval(playNote,850);document.getElementById('musicToggle').textContent='♫ Music: On';}
+ else await startMusic();
+}
+function choose(btn,answer){
+ document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));
+ btn.classList.add('selected');
+ document.getElementById('choiceNote').textContent=answer==='Yes'?'You chose Yes 💗':'You chose No 🌷';
+}
+function openWhatsApp(){
+ const msg=encodeURIComponent('Hi ❤️');
+ window.open('https://wa.me/?text='+msg,'_blank','noopener');
+}
+</script>
+</body>
+</html>
